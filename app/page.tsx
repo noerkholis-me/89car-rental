@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Header from "@/components/Header";
 import SimpleSearch from "@/components/SimpleSearch";
@@ -12,7 +12,7 @@ import { cars } from "@/lib/data";
 
 const ITEMS_PER_PAGE = 8;
 
-export default function Home() {
+function SearchContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   
@@ -224,5 +224,13 @@ export default function Home() {
       </main>
       <Footer />
     </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+      <SearchContent />
+    </Suspense>
   );
 }
